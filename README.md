@@ -120,12 +120,12 @@ The city is **a believable stylized city**, not a photorealistic one — and no 
 | Tests | 963 unit and integration, 109 end-to-end |
 | Agreement with Qiskit | Statevectors and sampled counts match committed Qiskit / Aer reference results ([`cross-validation.test.ts`](packages/simulator/test/cross-validation.test.ts)) |
 | Python Qiskit bridge | 76 pytest against Qiskit 2.5.1 / Aer 0.17.2: Aer runs, transpile capture, trace and hash parity |
-| Coverage | 96.11% lines, 85.40% branches |
+| Coverage | 95.59% lines, 85.20% branches |
 | Mutation score | 0.9643 (81 of 84 killed, 3 reviewed equivalent) |
 | Trace reproducibility | 12 independent processes, 1 distinct `semanticHash` |
 | Ten-minute soak | 0 console errors, 0 uncaught, 0 failed requests |
 | 3D/2D remount | 60 cycles, 0 WebGL contexts left behind |
-| Initial JS | 159.0 KiB gzip (350.2 KiB total) |
+| Initial JS | 166.0 KiB gzip (364.0 KiB total) |
 | Clean-clone reproduction | 16 of 16 steps, 0 failed |
 
 Every row is bound to an evidence envelope under

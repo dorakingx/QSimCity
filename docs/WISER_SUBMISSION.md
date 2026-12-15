@@ -171,11 +171,11 @@ stale the same way. That table now points here instead of quoting them.
 - 963 unit and integration tests, 109 end-to-end tests.
 - The browser simulator agrees with committed Qiskit / Aer reference results: statevectors up to global phase, sampled counts within statistical tolerance (`packages/simulator/test/cross-validation.test.ts`).
 - 76 pytest cases for the Python Qiskit bridge against Qiskit 2.5.1 / Aer 0.17.2: Aer runs, transpile capture, and trace and hash parity with TypeScript.
-- Coverage 96.11% lines, 85.40% branches; mutation score 0.9643.
+- Coverage 95.59% lines, 85.20% branches; mutation score 0.9643.
 - 12 independent processes produced 1 distinct `semanticHash` per sample.
 - Ten-minute soak: 0 console errors, 0 uncaught, 0 failed requests.
 - 60 3D/2D remount cycles leave 0 WebGL contexts behind.
-- 159.0 KiB gzip initial JS (350.2 KiB total).
+- 166.0 KiB gzip initial JS (364.0 KiB total).
 - Clean clone: 16 of 16 verification steps, 0 failed.
 <!-- docs:sync end:evidence-list -->
 
