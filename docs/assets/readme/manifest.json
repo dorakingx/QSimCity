@@ -23,7 +23,7 @@
     },
     {
       "file": "step-4-compare.png",
-      "alt": "Compare mode: the ideal and noisy distributions side by side above a circuit-metrics table showing gate count rising from 2 to 6 through compilation.",
+      "alt": "Compare mode with noise off: one sampled Bell-state distribution split between 00 and 11, a note that ideal and noisy results would match until noise is enabled, and a circuit-metrics table showing gate count rising from 2 to 6 through compilation.",
       "bytes": 98971,
       "sha256": "d95b042852fc04a5065ba1a3f805bcd702e54b5c37047c7baf26a79f75cdc669"
     },

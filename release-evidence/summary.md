@@ -17,7 +17,8 @@ measured.
 | Definition-of-Done gate | 35 passed, 0 failed |
 | Unit and integration tests | 963 |
 | End-to-end tests | 109 |
-| Qiskit agreement | 76 pytest against Qiskit 2.5.1 / Aer 0.17.2 |
+| Qiskit agreement | Simulator statevectors and sampled counts match committed Qiskit / Aer references (`packages/simulator/test/cross-validation.test.ts`) |
+| Python Qiskit bridge | 76 pytest against Qiskit 2.5.1 / Aer 0.17.2 (Aer runs, transpile capture, trace and hash parity) |
 | Coverage | 96.11% lines, 85.40% branches |
 | Mutation score | 0.9643 (81/84 killed, 3 equivalent) |
 | Trace reproducibility | 12 processes, 1 distinct semanticHash |
@@ -25,7 +26,7 @@ measured.
 | 3D/2D remount | 60 cycles, 0 WebGL contexts left behind |
 | Initial JS | 159.0 KiB gzip (350.2 KiB total) |
 | Clean clone | 16 steps, 0 failed |
-| Demo recording | 5 min 15 s, 38 captions |
+| Demo recording | 5 min 15 s, 38 captions; an earlier recording of the same walkthrough is published at <https://youtu.be/I05IFasLJWY> |
 
 ## Deployment
 

@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { findBlocks, presentBlockNames, renderSummary, unknownBlockNames } from './blocks.js';
 import { readFacts, productVersion } from './facts.js';
+import { PUBLISHED_DEMO } from '../demo/published.js';
 
 /**
  * The documentation gate.
@@ -70,7 +71,7 @@ const BANNED_PHRASES: readonly { readonly pattern: RegExp; readonly why: string 
   },
   {
     pattern: /not uploaded anywhere/i,
-    why: 'the recording is public in this repository; say where it is instead',
+    why: `the recording is published at ${PUBLISHED_DEMO.url}; say where it is instead`,
   },
   {
     pattern: /\bimproves? learning\b|\bproven to teach\b|\blearning gains?\b/i,
@@ -196,6 +197,31 @@ for (const doc of [...GATED_DOCS, 'docs/GALLERY.md'].filter((d) => existsSync(jo
       if (!pattern.test(paragraph.text)) continue;
       if (DENIAL.test(paragraph.text)) continue;
       fail(`${doc}:${paragraph.line}: ${why}\n    ${paragraph.text.trim().slice(0, 140)}`);
+    }
+  }
+}
+
+// ------------------------------------------------------- demo video links
+
+{
+  // The README linked the published video while the WISER submission, the
+  // AI-use disclosure and the demo manifest still said no upload existed.
+  // Prose mentions of the video are hand-written, so at least make every
+  // one of them name the same video as tools/demo/published.ts.
+  const docsDir = join(ROOT, 'docs');
+  const candidates = [
+    'README.md',
+    ...readdirSync(docsDir)
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => join('docs', name)),
+  ];
+  for (const doc of candidates) {
+    for (const match of read(doc).matchAll(
+      /https?:\/\/(?:www\.)?youtu(?:\.be|be\.com)\/[^\s)>\]]*/g,
+    )) {
+      if (match[0] !== PUBLISHED_DEMO.url) {
+        fail(`${doc}: video link ${match[0]} is not the published demo ${PUBLISHED_DEMO.url}`);
+      }
     }
   }
 }

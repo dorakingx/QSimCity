@@ -33,7 +33,7 @@ Every stage of compilation and execution is a district. A job convoy carries you
 
 ```mermaid
 flowchart LR
-  A["Program Port<br/><small>parse</small>"] --> B["IR Foundry<br/><small>normalize</small>"]
+  A["Program Port<br/><small>circuit in</small>"] --> B["IR Foundry<br/><small>parse & normalize</small>"]
   B --> C["Layout Exchange<br/><small>place qubits</small>"]
   C --> D["Routing Transit<br/><small>insert SWAPs</small>"]
   D --> E["Translation Refinery<br/><small>device basis</small>"]
@@ -42,7 +42,8 @@ flowchart LR
   G --> H["QPU Grid<br/><small>execute</small>"]
   H --> I["Noise Atmosphere<br/><small>sampled error</small>"]
   I --> J["Measurement Harbor<br/><small>shots land</small>"]
-  J --> K["Classical Control<br/><small>feed-forward</small>"]
+  J --> K["Classical Control Center<br/><small>feed-forward</small>"]
+  K --> L["Observatory<br/><small>results</small>"]
 ```
 
 Four steps, from a circuit you author to results you can question.
@@ -67,16 +68,16 @@ The same trace renders without WebGL too. Here the input circuit and the compile
 
 ### 4. Measure, then compare
 
-Ideal against noisy, before against after compilation — with every figure carrying a certainty label.
+Ideal against noisy once noise is switched on, before against after compilation — with every figure carrying a certainty label.
 
-![Compare mode: the ideal and noisy distributions side by side above a circuit-metrics table showing gate count rising from 2 to 6 through compilation.](docs/assets/readme/step-4-compare.png)
+![Compare mode with noise off: one sampled Bell-state distribution split between 00 and 11, a note that ideal and noisy results would match until noise is enabled, and a circuit-metrics table showing gate count rising from 2 to 6 through compilation.](docs/assets/readme/step-4-compare.png)
 
 ## Learning modes
 
 | Mode | For | What it gives you |
 | --- | --- | --- |
 | **Guided Tour** | First five minutes | A narrated walk through the whole pipeline |
-| **Missions** | Beginners and children | Six missions with steps, hints and a growth-framed picture quiz |
+| **Missions** | Beginners and children | Seven missions with steps, hints and a growth-framed picture quiz |
 | **Explore** | Anyone | Orbit, top-down, fly and walk cameras over the live city |
 | **Quantum Lab** | Tinkerers | Full control of circuit, shots, seed, device and noise |
 | **Compare** | Understanding compilation | Ideal against noisy, input against compiled |
@@ -117,7 +118,8 @@ The city is **a believable stylized city**, not a photorealistic one — and no 
 | --- | --- |
 | Definition-of-Done gate | every check passing — see [`goal-check.txt`](release-evidence/goal-check.txt) |
 | Tests | 963 unit and integration, 109 end-to-end |
-| Agreement with Qiskit Aer | 76 pytest against Qiskit 2.5.1 / Aer 0.17.2 |
+| Agreement with Qiskit | Statevectors and sampled counts match committed Qiskit / Aer reference results ([`cross-validation.test.ts`](packages/simulator/test/cross-validation.test.ts)) |
+| Python Qiskit bridge | 76 pytest against Qiskit 2.5.1 / Aer 0.17.2: Aer runs, transpile capture, trace and hash parity |
 | Coverage | 96.11% lines, 85.40% branches |
 | Mutation score | 0.9643 (81 of 84 killed, 3 reviewed equivalent) |
 | Trace reproducibility | 12 independent processes, 1 distinct `semanticHash` |
@@ -185,7 +187,7 @@ Node 22.12+ (`.nvmrc` pins 22.23.1) and `pnpm`. Nothing else — no account, no 
 
 <!-- docs:sync start:demo-facts -->
 - **Watch it**: <https://youtu.be/I05IFasLJWY> — 1920x1080, just over five minutes, no audio (the narration is on-screen captions). Unlisted, so the link reaches it without it being listed on the platform.
-- **The same file, in this repository**: [`release-evidence/demo/qsimcity-demo.mp4`](release-evidence/demo/qsimcity-demo.mp4) — H.264, recorded from the production build.
+- **In this repository**: [`release-evidence/demo/qsimcity-demo.mp4`](release-evidence/demo/qsimcity-demo.mp4) — the same walkthrough, H.264, recorded from the production build. It is re-recorded whenever the source tree changes, so it is not byte-identical to the published copy, which is an earlier recording.
 - **Captions**: 38, drawn into the page as it recorded, plus [an SRT sidecar](release-evidence/demo/qsimcity-demo.srt).
 - **SHA-256**: in [`qsimcity-demo.sha256`](release-evidence/demo/qsimcity-demo.sha256), beside the file.
 - **Bound to** the source tree it depicts; `pnpm goal:check` rejects the recording once that tree moves.

@@ -256,7 +256,7 @@ describe('MissionPanel', () => {
     for (const m of MISSIONS.slice(0, 6)) missions[m.id] = { completed: true, currentStep: 0 };
     useAppStore.getState().updateProgress({ missions });
     render(<MissionPanel />);
-    expect(screen.getByText(/Six missions complete!/)).toBeTruthy();
+    expect(screen.getByText(/6 of 7 missions complete!/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Maybe later' })).toBeTruthy();
   });
 });
