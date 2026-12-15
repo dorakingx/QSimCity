@@ -1,4 +1,4 @@
-QSimCity completion gate — HEAD b16033b87119, source tree 499e1033631074a0
+QSimCity completion gate — HEAD 96d17df287c6, source tree 499e1033631074a0
 [PASS] Required documents exist: 34 documents present
 [PASS] Required scripts declared: 15 scripts present
 [PASS] Prohibited-name scan: no prohibited project names
