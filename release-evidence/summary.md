@@ -4,7 +4,7 @@
      hand-written summary still described version 1.0.0 and five
      artifacts long after there were sixteen. -->
 
-Every measurement below was produced from source tree `f92e3283f4601ca7`
+Every measurement below was produced from source tree `499e1033631074a0`
 by a command that exited zero, and recorded in an envelope that binds it to
 that tree. `pnpm goal:check` recomputes the verdicts and rejects any envelope
 whose tree hash no longer matches, so evidence cannot outlive the code it
@@ -19,14 +19,14 @@ measured.
 | End-to-end tests | 109 |
 | Qiskit agreement | Simulator statevectors and sampled counts match committed Qiskit / Aer references (`packages/simulator/test/cross-validation.test.ts`) |
 | Python Qiskit bridge | 76 pytest against Qiskit 2.5.1 / Aer 0.17.2 (Aer runs, transpile capture, trace and hash parity) |
-| Coverage | 96.11% lines, 85.40% branches |
+| Coverage | 95.59% lines, 85.20% branches |
 | Mutation score | 0.9643 (81/84 killed, 3 equivalent) |
 | Trace reproducibility | 12 processes, 1 distinct semanticHash |
-| Ten-minute soak | 600.9s, 105 cycles, 0 console errors |
+| Ten-minute soak | 604.4s, 106 cycles, 0 console errors |
 | 3D/2D remount | 60 cycles, 0 WebGL contexts left behind |
-| Initial JS | 159.0 KiB gzip (350.2 KiB total) |
+| Initial JS | 166.0 KiB gzip (364.0 KiB total) |
 | Clean clone | 16 steps, 0 failed |
-| Demo recording | 5 min 15 s, 38 captions; an earlier recording of the same walkthrough is published at <https://youtu.be/I05IFasLJWY> |
+| Demo recording | 5 min 16 s, 38 captions; an earlier recording of the same walkthrough is published at <https://youtu.be/I05IFasLJWY> |
 
 ## Deployment
 

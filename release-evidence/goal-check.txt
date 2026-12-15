@@ -1,4 +1,4 @@
-QSimCity completion gate — HEAD 064ca93dbc28, source tree f92e3283f4601ca7
+QSimCity completion gate — HEAD b16033b87119, source tree 499e1033631074a0
 [PASS] Required documents exist: 34 documents present
 [PASS] Required scripts declared: 15 scripts present
 [PASS] Prohibited-name scan: no prohibited project names
@@ -6,7 +6,7 @@ QSimCity completion gate — HEAD 064ca93dbc28, source tree f92e3283f4601ca7
 [PASS] Blocking TODO/FIXME/placeholder scan: no blocking markers
 [PASS] License claims match the license file: Apache-2.0, named consistently in 3 document(s)
 [PASS] Python bridge verification evidence: 76 pytest passed, pyright clean, ruff clean, qiskit 2.5.1, aer 0.17.2
-[PASS] Demo recording matches the tree it depicts: 5m 15s, 38 captions, tree f92e3283f4601ca7, not uploaded
+[PASS] Demo recording matches the tree it depicts: 5m 16s, 38 captions, tree 499e1033631074a0, published copy https://youtu.be/I05IFasLJWY
 [PASS] Documentation claims match the evidence: docs:check succeeded
 [PASS] Meaningful test count (>= 300): 948 tests declared across TypeScript and Python suites
 [PASS] TypeScript strict typecheck: typecheck succeeded
@@ -14,18 +14,18 @@ QSimCity completion gate — HEAD 064ca93dbc28, source tree f92e3283f4601ca7
 [PASS] Unit and integration tests: vitest succeeded
 [PASS] Production build: build succeeded
 [PASS] End-to-end browser matrix: playwright succeeded
-[PASS] Per-package coverage evidence: project 96.11%/85.4%; domain 98.49%/95.51%, trace 98.28%/96%, simulator 100%/97.65%, reference-compiler 97.69%/90.4%
+[PASS] Per-package coverage evidence: project 95.59%/85.2%; domain 98.49%/95.51%, trace 98.28%/96%, simulator 100%/97.65%, reference-compiler 97.69%/90.4%
 [PASS] Scientific mutation evidence: 96.4% (81/84) across 11 capability areas and 14 files
-[PASS] Lighthouse evidence meets all thresholds: desktop perf 99, mobile perf 79, a11y 100, best-practices 96, SEO 92
-[PASS] Ten-minute soak evidence: 600.9s, 105 cycles, heap growth ratio 1.2839, 0 uncaught, final interaction 16ms
-[PASS] Remount safety evidence (fixed-count 3D/2D cycles): 60 cycles, heap slope 89.6 KiB/cycle, growth ratio 1.3632 (4.1 MiB), worst in-page mount 308ms, peak live WebGL contexts 0
-[PASS] Performance budget evidence: initial JS 159.0 KiB gzip of 320 KiB, total JS 350.2 KiB of 600 KiB
+[PASS] Lighthouse evidence meets all thresholds: desktop perf 100, mobile perf 100, a11y 100, best-practices 96, SEO 92
+[PASS] Ten-minute soak evidence: 604.4s, 106 cycles, heap growth ratio 1.2932, 0 uncaught, final interaction 21ms
+[PASS] Remount safety evidence (fixed-count 3D/2D cycles): 60 cycles, heap slope 89.8 KiB/cycle, growth ratio 1.3781 (4.2 MiB), worst in-page mount 307ms, peak live WebGL contexts 0
+[PASS] Performance budget evidence: initial JS 166.0 KiB gzip of 320 KiB, total JS 364.0 KiB of 600 KiB
 [PASS] Security audit evidence: no high/critical advisories, no committed secrets
 [PASS] Trace reproducibility evidence: 12 independent processes agree; 5 samples verified
 [PASS] Visual benchmark evidence: 18 categories compared, lowest score 4/5
 [PASS] Visual regression snapshots exist: 24 snapshots covering all required surfaces on darwin and linux
 [PASS] Sample traces validate and match committed hashes: trace hash verification succeeded
-[PASS] WISER frame-rate evidence: desktop 120.5 fps and emulated mobile 120.5 fps (both display-capped floors), uncapped ceiling 370.4 fps
+[PASS] WISER frame-rate evidence: desktop 120.5 fps and emulated mobile 120.5 fps (both display-capped floors), uncapped ceiling 322.6 fps
 [PASS] WISER screenshot evidence: 15 screenshots across day/golden/night, all hash-bound
 [PASS] WISER adversarial reviews: 4 reviewers, min category 4.5/5, zero open blockers or majors
 [PASS] Accessibility evidence recorded: 6 axe scans across major surfaces, WCAG 2.2 AA tags
@@ -33,7 +33,7 @@ QSimCity completion gate — HEAD 064ca93dbc28, source tree f92e3283f4601ca7
 [PASS] Production build output present: index.html, service worker, and manifest present
 [PASS] Acceptance matrix has no unmet required rows: every row in both matrices is PASS or an authorized exception
 [PASS] Project state does not declare an unresolved blocker: no failed or blocked items recorded
-[PASS] Fresh-clone verification evidence: 16 steps passed in a clean clone (119s)
+[PASS] Fresh-clone verification evidence: 16 steps passed in a clean clone (155.7s)
 
 35 passed, 0 failed
 GOAL ACHIEVED: QSimCity production v1 is complete.

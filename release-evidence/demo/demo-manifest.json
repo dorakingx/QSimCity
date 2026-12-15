@@ -1,18 +1,24 @@
 {
   "file": "release-evidence/demo/qsimcity-demo.mp4",
   "captions": "release-evidence/demo/qsimcity-demo.srt",
-  "sourceTreeHash": "f92e3283f4601ca7",
-  "commitSha": "064ca93dbc28a4577fa9595bffb5a6b67d486943",
-  "sha256": "4c0ef26c0c7943d81725f79ecd9b552518ae3d79c1b1486d8bfc8163bd18a319",
-  "bytes": 22676720,
-  "recordedDurationMs": 315024,
+  "sourceTreeHash": "499e1033631074a0",
+  "commitSha": "b16033b871198cf6ac2c98524822d03f6e6c5305",
+  "sha256": "07b7e3c171d14a2c288b23825536d2d6101be8cbf0263aba663f88008e3eb12b",
+  "bytes": 23223802,
+  "recordedDurationMs": 315764,
   "captionCount": 38,
   "probe": [
     "width=1920",
     "height=1080",
-    "duration=316.520000"
+    "duration=317.280000"
   ],
-  "uploaded": false,
-  "publicUrl": null,
-  "note": "Recorded from the production build by pnpm demo:record. Not uploaded anywhere; no public URL exists."
+  "uploadedByThisProcess": false,
+  "publishedCopy": {
+    "url": "https://youtu.be/I05IFasLJWY",
+    "platform": "YouTube",
+    "visibility": "unlisted",
+    "uploadedBy": "the project owner, by hand",
+    "sameBytesAsRepositoryCopy": false
+  },
+  "note": "Recorded from the production build by pnpm demo:record. The same scripted walkthrough is published, unlisted, at publishedCopy.url; that upload is an earlier recording made by the project owner and is not byte-identical to this file, which is re-recorded whenever the source tree changes."
 }

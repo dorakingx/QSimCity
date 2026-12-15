@@ -4,104 +4,104 @@
     "viewport": "desktop",
     "timeOfDay": "day",
     "view": "overview",
-    "sha256": "02a2b03527d1c9e084d925806ee4376745c6f0ab501eaef1d2ad78fc19772801"
+    "sha256": "924919deceb21acaf070384c8e1ee0c0f95e05fe5110c8cab2e48c87c5dbff0e"
   },
   {
     "file": "release-evidence/wiser-screenshots/desktop-day-street.png",
     "viewport": "desktop",
     "timeOfDay": "day",
     "view": "street",
-    "sha256": "1a607dbd21e807a887ed8875321ac569206032b618fbeb517de0905fa8d558fc"
+    "sha256": "a25277b16ba9e6e68cb7ba1a9950628bd319203a1c8bb8ef7bd71234d87fbd9f"
   },
   {
     "file": "release-evidence/wiser-screenshots/desktop-golden-overview.png",
     "viewport": "desktop",
     "timeOfDay": "golden",
     "view": "overview",
-    "sha256": "dd576bf08ee5ca9376767aaeef7ce1d7d9404ff1db4fbcb682b771a47f0bc033"
+    "sha256": "4b0e6fcc4bce39531ea8f6d9ff7622914e91480b84719aa88474ee66a63d1197"
   },
   {
     "file": "release-evidence/wiser-screenshots/desktop-golden-street.png",
     "viewport": "desktop",
     "timeOfDay": "golden",
     "view": "street",
-    "sha256": "147bc697a4fa9bbf05fb1912741658190fbd641361ce06f9acd2a5239df665bd"
+    "sha256": "634f39febdc2aa1a1de917f18733d26b65cc8a8953de6e30438b6bdc003fc157"
   },
   {
     "file": "release-evidence/wiser-screenshots/desktop-night-overview.png",
     "viewport": "desktop",
     "timeOfDay": "night",
     "view": "overview",
-    "sha256": "fcabd4852189a20b0a63d9aaab2db42659358a204ef0e22e9392d8d9f4d4fdfc"
+    "sha256": "7ce6e5d26233afb67166ae7d391ece03160e507c38da6238c31a7873d814f824"
   },
   {
     "file": "release-evidence/wiser-screenshots/desktop-night-street.png",
     "viewport": "desktop",
     "timeOfDay": "night",
     "view": "street",
-    "sha256": "efa468a8ff283d16d108fd8d1d1ef2cda7bb58d0f1823e766d62e13e9670633b"
+    "sha256": "443b244cf4f672fd8f065369d2947561f069f85f50c825aaa0f76cd56d45ce64"
   },
   {
     "file": "release-evidence/wiser-screenshots/desktop-day-lab-results.png",
     "viewport": "desktop",
     "timeOfDay": "day",
     "view": "lab-results",
-    "sha256": "a73237ee06b45482269ca1205e3ce4b17398cafb56d1579a89cb4cc456fc8233"
+    "sha256": "72b6ce496333ac7f3a40b8dc405e9533f439f93003bd55a450da5fc1bee7cc0f"
   },
   {
     "file": "release-evidence/wiser-screenshots/desktop-day-legend.png",
     "viewport": "desktop",
     "timeOfDay": "day",
     "view": "legend",
-    "sha256": "6120007e8d212817d68ac26a1adcdc1998086f5b19e22138a6dbfd77e15b9553"
+    "sha256": "e9e755c31e98ca6360619d9d22ce0ba46436dbc51777b107d6a653027999ae0e"
   },
   {
     "file": "release-evidence/wiser-screenshots/desktop-day-interior.png",
     "viewport": "desktop",
     "timeOfDay": "day",
     "view": "interior",
-    "sha256": "5fe6ac15933d82e62a8a1a558bbcc5b0e87ae454064217954fe701591554112b"
+    "sha256": "5e4b09f6d77e30397364776f6a643e723f2d32f62179713c2cafe1bf72b550b9"
   },
   {
     "file": "release-evidence/wiser-screenshots/mobile-day-overview.png",
     "viewport": "mobile",
     "timeOfDay": "day",
     "view": "overview",
-    "sha256": "b730a5261e0ba7753c2f4d3c00986c6693856c28ddeb579a6bd91b0dbd0930a9"
+    "sha256": "21e7126e1d7d0ab19856a0ed055dd39320ae06f92f64993a3eb42380b6a18f6c"
   },
   {
     "file": "release-evidence/wiser-screenshots/mobile-day-street.png",
     "viewport": "mobile",
     "timeOfDay": "day",
     "view": "street",
-    "sha256": "4237a2020830f09cac99ec62be35304b0b91910ea0100b81d8e64071716087b3"
+    "sha256": "371d9b118727d6cac74bed34ce5bec5316506baf6861aa7037a64fb5271ada4d"
   },
   {
     "file": "release-evidence/wiser-screenshots/mobile-golden-overview.png",
     "viewport": "mobile",
     "timeOfDay": "golden",
     "view": "overview",
-    "sha256": "ce092e7a1599ee239b438372999ffc510e4e35eb804d1d05eb2f726747dc6b24"
+    "sha256": "1cfb830b895fe06ad8847cdac689cbc819d57c560d9da1e7357f7bf9b5780886"
   },
   {
     "file": "release-evidence/wiser-screenshots/mobile-golden-street.png",
     "viewport": "mobile",
     "timeOfDay": "golden",
     "view": "street",
-    "sha256": "964681e021ffe50a57250b7fa75bc8d9d5fcd8744a0432289283bb1d8080c118"
+    "sha256": "be219c8e497e9f5822e4fc672d337e38c83c236869746e5a2ef337eeb9484749"
   },
   {
     "file": "release-evidence/wiser-screenshots/mobile-night-overview.png",
     "viewport": "mobile",
     "timeOfDay": "night",
     "view": "overview",
-    "sha256": "0f86f22fd7e500365123399001007d25eed735cab9fc6ef5619f49d32e1a954b"
+    "sha256": "d70bfb2edab71d4e3a41df595553b8ed5d34fa3384aeb5014feebf52e703942a"
   },
   {
     "file": "release-evidence/wiser-screenshots/mobile-night-street.png",
     "viewport": "mobile",
     "timeOfDay": "night",
     "view": "street",
-    "sha256": "ee3b50f4caacde688e6d79510c10b3049b444d7712c3047aa3fde9f3bac24195"
+    "sha256": "5c4f71fe6ffbf648fb04aad1c8b71c3d6137d7e3e5c806f41f71cb42d88d5698"
   }
 ]
