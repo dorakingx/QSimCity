@@ -151,6 +151,8 @@ text, layout, or branding from it or any other product is copied.
 The project owner directs goals, authorizes releases, licensing, and
 deployment, and owns the repository. Decisions recorded in `docs/adr/`
 note where the owner decided explicitly (licence choice, deployment
-authorization). Deploying this branch, uploading the demo video, obtaining
-human expert review, and running the learning study are all human actions
-that have deliberately **not** been performed by this process.
+authorization). The owner merged the reviewed work into `main`, which
+production serves, and uploaded the demo video to YouTube (unlisted,
+<https://youtu.be/I05IFasLJWY>) by hand; this process performed neither.
+Obtaining human expert review and running the learning study are human
+actions that have **not** been performed by anyone.

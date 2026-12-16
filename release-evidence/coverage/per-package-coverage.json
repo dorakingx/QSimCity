@@ -1,8 +1,8 @@
 {
-  "commitSha": "064ca93dbc28a4577fa9595bffb5a6b67d486943",
-  "sourceTreeHash": "f92e3283f4601ca7",
+  "commitSha": "b16033b871198cf6ac2c98524822d03f6e6c5305",
+  "sourceTreeHash": "499e1033631074a0",
   "worktreeDirty": false,
-  "generatedAt": "2026-08-08T04:06:45.652Z",
+  "generatedAt": "2026-12-15T06:51:03.568Z",
   "tool": "vitest-v8-coverage",
   "toolVersion": "4.1.10",
   "command": "pnpm coverage:check",
@@ -15,10 +15,10 @@
     "projectBranches": 85
   },
   "measurements": {
-    "project.lines": 96.11,
-    "project.branches": 85.4,
-    "project.functions": 93.05,
-    "project.statements": 94.89,
+    "project.lines": 95.59,
+    "project.branches": 85.2,
+    "project.functions": 91.7,
+    "project.statements": 94.4,
     "domain.lines": 98.49,
     "domain.branches": 95.51,
     "trace.lines": 98.28,
@@ -77,10 +77,10 @@
       }
     ],
     "project": {
-      "lines": 96.11,
-      "branches": 85.4,
-      "functions": 93.05,
-      "statements": 94.89
+      "lines": 95.59,
+      "branches": 85.2,
+      "functions": 91.7,
+      "statements": 94.4
     },
     "projectFailures": []
   }

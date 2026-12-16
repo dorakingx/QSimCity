@@ -1,3 +1,4 @@
+import { PUBLISHED_DEMO } from '../demo/published.js';
 import type { DocsFacts } from './facts.js';
 
 /**
@@ -53,14 +54,11 @@ import type { DocsFacts } from './facts.js';
 export type BlockName = keyof typeof BLOCKS;
 
 /**
- * Where the recording is published.
- *
- * A constant rather than a measurement: it does not vary per run and is not
- * produced after the tree closes, so it is safe inside a block that lands in
- * a tree-hashed document. Unlisted, so it is reachable by link without being
- * listed or searchable on the platform.
+ * Where the recording is published. Shared with the recorder and the gate
+ * through `tools/demo/published.ts`, so the README link, the demo manifest
+ * and `pnpm goal:check` cannot name different videos.
  */
-const DEMO_VIDEO_URL = 'https://youtu.be/I05IFasLJWY';
+const DEMO_VIDEO_URL = PUBLISHED_DEMO.url;
 
 const pct = (value: string): string => `${value}%`;
 
@@ -72,7 +70,8 @@ export const BLOCKS = {
       '| --- | --- |',
       '| Definition-of-Done gate | every check passing — see [`goal-check.txt`](release-evidence/goal-check.txt) |',
       `| Tests | ${f.unitTests} unit and integration, ${f.e2eTests} end-to-end |`,
-      `| Agreement with Qiskit Aer | ${f.pytestPassed} pytest against Qiskit ${f.qiskitVersion} / Aer ${f.aerVersion} |`,
+      '| Agreement with Qiskit | Statevectors and sampled counts match committed Qiskit / Aer reference results ([`cross-validation.test.ts`](packages/simulator/test/cross-validation.test.ts)) |',
+      `| Python Qiskit bridge | ${f.pytestPassed} pytest against Qiskit ${f.qiskitVersion} / Aer ${f.aerVersion}: Aer runs, transpile capture, trace and hash parity |`,
       `| Coverage | ${pct(f.coverageLines)} lines, ${pct(f.coverageBranches)} branches |`,
       `| Mutation score | ${f.mutationScore} (${f.mutantsKilled} of ${f.mutantsGenerated} killed, ${f.mutantsSurvived} reviewed equivalent) |`,
       `| Trace reproducibility | ${f.reproProcesses} independent processes, ${f.reproDistinctSemanticHashes} distinct \`semanticHash\` |`,
@@ -93,7 +92,8 @@ export const BLOCKS = {
     [
       '- Definition-of-Done gate: every check passing; the full transcript is `release-evidence/goal-check.txt`.',
       `- ${f.unitTests} unit and integration tests, ${f.e2eTests} end-to-end tests.`,
-      `- ${f.pytestPassed} pytest cases agreeing with Qiskit ${f.qiskitVersion} / Aer ${f.aerVersion}.`,
+      '- The browser simulator agrees with committed Qiskit / Aer reference results: statevectors up to global phase, sampled counts within statistical tolerance (`packages/simulator/test/cross-validation.test.ts`).',
+      `- ${f.pytestPassed} pytest cases for the Python Qiskit bridge against Qiskit ${f.qiskitVersion} / Aer ${f.aerVersion}: Aer runs, transpile capture, and trace and hash parity with TypeScript.`,
       `- Coverage ${pct(f.coverageLines)} lines, ${pct(f.coverageBranches)} branches; mutation score ${f.mutationScore}.`,
       `- ${f.reproProcesses} independent processes produced ${f.reproDistinctSemanticHashes} distinct \`semanticHash\` per sample.`,
       `- Ten-minute soak: ${f.soakConsoleErrors} console errors, ${f.soakUncaughtErrors} uncaught, ${f.soakFailedRequests} failed requests.`,
@@ -106,7 +106,7 @@ export const BLOCKS = {
   'demo-facts': (f: DocsFacts): string => {
     return [
       `- **Watch it**: <${DEMO_VIDEO_URL}> — 1920x1080, just over five minutes, no audio (the narration is on-screen captions). Unlisted, so the link reaches it without it being listed on the platform.`,
-      '- **The same file, in this repository**: [`release-evidence/demo/qsimcity-demo.mp4`](release-evidence/demo/qsimcity-demo.mp4) — H.264, recorded from the production build.',
+      '- **In this repository**: [`release-evidence/demo/qsimcity-demo.mp4`](release-evidence/demo/qsimcity-demo.mp4) — the same walkthrough, H.264, recorded from the production build. It is re-recorded whenever the source tree changes, so it is not byte-identical to the published copy, which is an earlier recording.',
       `- **Captions**: ${f.demoCaptions}, drawn into the page as it recorded, plus [an SRT sidecar](release-evidence/demo/qsimcity-demo.srt).`,
       '- **SHA-256**: in [`qsimcity-demo.sha256`](release-evidence/demo/qsimcity-demo.sha256), beside the file.',
       '- **Bound to** the source tree it depicts; `pnpm goal:check` rejects the recording once that tree moves.',
@@ -255,7 +255,8 @@ export function renderSummary(facts: DocsFacts): string {
     `| Definition-of-Done gate | ${facts.goalChecksPassed} passed, ${facts.goalChecksFailed} failed |`,
     `| Unit and integration tests | ${facts.unitTests} |`,
     `| End-to-end tests | ${facts.e2eTests} |`,
-    `| Qiskit agreement | ${facts.pytestPassed} pytest against Qiskit ${facts.qiskitVersion} / Aer ${facts.aerVersion} |`,
+    '| Qiskit agreement | Simulator statevectors and sampled counts match committed Qiskit / Aer references (`packages/simulator/test/cross-validation.test.ts`) |',
+    `| Python Qiskit bridge | ${facts.pytestPassed} pytest against Qiskit ${facts.qiskitVersion} / Aer ${facts.aerVersion} (Aer runs, transpile capture, trace and hash parity) |`,
     `| Coverage | ${facts.coverageLines}% lines, ${facts.coverageBranches}% branches |`,
     `| Mutation score | ${facts.mutationScore} (${facts.mutantsKilled}/${facts.mutantsGenerated} killed, ${facts.mutantsSurvived} equivalent) |`,
     `| Trace reproducibility | ${facts.reproProcesses} processes, ${facts.reproDistinctSemanticHashes} distinct semanticHash |`,
@@ -263,7 +264,7 @@ export function renderSummary(facts: DocsFacts): string {
     `| 3D/2D remount | ${facts.remountCycles} cycles, ${facts.remountPeakContexts} WebGL contexts left behind |`,
     `| Initial JS | ${facts.initialJsKib} KiB gzip (${facts.totalJsKib} KiB total) |`,
     `| Clean clone | ${facts.freshCloneSteps} steps, ${facts.freshCloneFailed} failed |`,
-    `| Demo recording | ${minutes} min ${seconds} s, ${facts.demoCaptions} captions |`,
+    `| Demo recording | ${minutes} min ${seconds} s, ${facts.demoCaptions} captions; an earlier recording of the same walkthrough is published at <${PUBLISHED_DEMO.url}> |`,
     '',
     '## Deployment',
     '',

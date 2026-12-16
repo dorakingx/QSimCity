@@ -22,7 +22,7 @@ question answerable rather than to assume the answer.
 The product ships a five-question picture-based assessment
 (`packages/ui/src/components/Assessment.tsx`,
 `packages/ui/src/content/assessment.ts`). It is offered twice: once before
-Mission 1, and once after six missions are complete. It is:
+Mission 1, and once six of the seven missions are complete. It is:
 
 - **Optional and dismissible.** It never blocks progress, and the offer can
   be declined at any point.

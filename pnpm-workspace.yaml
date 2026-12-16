@@ -4,22 +4,36 @@ packages:
 allowBuilds:
   esbuild: true
 
-# Security override: brace-expansion carries high-severity ReDoS advisories
-# (GHSA-mh99-v99m-4gvg, and GHSA-rgw5-rvv9-x895 bypassing the first fix in
-# releases before 5.0.9). It reaches the tree only through build-time tooling
-# (eslint/minimatch, vite-plugin-pwa -> workbox-build), never the shipped
-# bundle, but is forced to the patched release so `pnpm audit` is clean for
-# the whole tree.
+# Security overrides. Every package below reaches the tree only through
+# build-time or test-time tooling (eslint, vite/postcss, vitest, workbox,
+# lighthouse), never the shipped bundle, and is forced to its patched
+# release so `pnpm audit` reports no high or critical advisory for the
+# whole tree. Re-checked on 2026-12-15, when a fresh audit found eighteen.
 overrides:
-  brace-expansion: 5.0.9
-  # fast-uri <3.1.5 host-confusion advisory (GHSA-7p8r-x3mc-p8w7); reached
-  # only via build-time workbox tooling, forced to the patched release.
-  fast-uri: 3.1.5
-  # nanoid <3.3.17 loops indefinitely when a custom generator is given a
-  # size of zero (GHSA-2v37-7h3g-55p8). It arrives through postcss under
-  # vite, so it is build-time only and never in the shipped bundle; forced
-  # to the patched release so the audit is clean for the whole tree.
-  nanoid: ^3.3.17
+  # ReDoS and stack-exhaustion advisories (GHSA-mh99-v99m-4gvg,
+  # GHSA-rgw5-rvv9-x895, GHSA-qhr7-859c-m2p7, GHSA-6j4f-fj2g-mc7p); via
+  # eslint/minimatch and workbox-build.
+  brace-expansion: ^5.0.12
+  # Host-confusion, SSRF and authority-injection advisories in releases
+  # before 3.1.9 (GHSA-7p8r-x3mc-p8w7 and later); via workbox-build/ajv.
+  fast-uri: ^3.1.9
+  # Loops indefinitely when a custom generator is given a size of zero
+  # (GHSA-2v37-7h3g-55p8); via postcss under vite.
+  nanoid: ^3.3.18
+  # Windows command and argument injection (GHSA-ghv9-86vm-4v8m,
+  # GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f); via eslint.
+  cross-spawn: ^7.1.1
+  # Event-loop denial of service via indexed source-map section offsets
+  # (GHSA-68fv-2mgg-jv7q); via postcss and magicast.
+  source-map-js: ^1.2.2
+  # Memory exhaustion via unbounded automatic pong responses
+  # (GHSA-37g9-w4hg-h9qr), present in both major lines in the tree: ws 8
+  # via happy-dom and puppeteer-core, ws 7 directly under lighthouse.
+  'ws@>=7 <8': ^7.5.14
+  'ws@>=8 <9': ^8.23.0
+  # Moderate and low advisories with a patched release in the same line.
+  terser: ^5.51.3
+  serialize-javascript: ^7.1.3
 
 # intl-messageformat (via lighthouse) requires tslib at runtime but does not
 # declare it, which strict pnpm linking correctly refuses to resolve.

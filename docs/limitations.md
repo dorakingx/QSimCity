@@ -55,7 +55,7 @@ limitation touches a number on screen, the certainty label says so.
 
 ## Evaluation and review
 
-These three belong in any honest reading of this project and were once
+These four belong in any honest reading of this project and were once
 stated only in `README.md` and `docs/WISER_SUBMISSION.md`, while both of
 those documents pointed here for the full list.
 

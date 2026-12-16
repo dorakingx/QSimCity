@@ -248,8 +248,9 @@ async function main(): Promise<void> {
     await shoot(
       page,
       'step-4-compare.png',
-      'Compare mode: the ideal and noisy distributions side by side above a circuit-metrics ' +
-        'table showing gate count rising from 2 to 6 through compilation.',
+      'Compare mode with noise off: one sampled Bell-state distribution split between 00 ' +
+        'and 11, a note that ideal and noisy results would match until noise is enabled, and ' +
+        'a circuit-metrics table showing gate count rising from 2 to 6 through compilation.',
       shots,
     );
     await page.context().close();

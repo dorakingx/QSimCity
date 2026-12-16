@@ -1,8 +1,8 @@
 {
-  "commitSha": "064ca93dbc28a4577fa9595bffb5a6b67d486943",
-  "sourceTreeHash": "f92e3283f4601ca7",
+  "commitSha": "b16033b871198cf6ac2c98524822d03f6e6c5305",
+  "sourceTreeHash": "499e1033631074a0",
   "worktreeDirty": false,
-  "generatedAt": "2026-08-08T04:10:41.231Z",
+  "generatedAt": "2026-12-15T06:55:05.695Z",
   "tool": "lighthouse",
   "toolVersion": "13.4.1",
   "command": "pnpm lighthouse",
@@ -17,19 +17,19 @@
     "runsPerTarget": 3
   },
   "measurements": {
-    "home-desktop.performance": 99,
+    "home-desktop.performance": 100,
     "home-desktop.accessibility": 100,
     "home-desktop.bestPractices": 96,
     "home-desktop.seo": 92,
-    "home-mobile.performance": 79,
+    "home-mobile.performance": 100,
     "home-mobile.accessibility": 100,
     "home-mobile.bestPractices": 96,
     "home-mobile.seo": 92,
-    "accessible2d-desktop.performance": 99,
+    "accessible2d-desktop.performance": 100,
     "accessible2d-desktop.accessibility": 100,
     "accessible2d-desktop.bestPractices": 96,
     "accessible2d-desktop.seo": 92,
-    "accessible2d-mobile.performance": 79,
+    "accessible2d-mobile.performance": 100,
     "accessible2d-mobile.accessibility": 100,
     "accessible2d-mobile.bestPractices": 96,
     "accessible2d-mobile.seo": 92
@@ -40,26 +40,26 @@
       "label": "Main entry (desktop)",
       "formFactor": "desktop",
       "scores": {
-        "performance": 99,
+        "performance": 100,
         "accessibility": 100,
         "best-practices": 96,
         "seo": 92
       },
       "runs": [
         {
-          "performance": 99,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
         },
         {
-          "performance": 99,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
         },
         {
-          "performance": 99,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
@@ -71,26 +71,26 @@
       "label": "Main entry (mobile)",
       "formFactor": "mobile",
       "scores": {
-        "performance": 79,
+        "performance": 100,
         "accessibility": 100,
         "best-practices": 96,
         "seo": 92
       },
       "runs": [
         {
-          "performance": 78,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
         },
         {
-          "performance": 79,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
         },
         {
-          "performance": 79,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
@@ -102,26 +102,26 @@
       "label": "Accessible 2D Mode (desktop)",
       "formFactor": "desktop",
       "scores": {
-        "performance": 99,
+        "performance": 100,
         "accessibility": 100,
         "best-practices": 96,
         "seo": 92
       },
       "runs": [
         {
-          "performance": 99,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
         },
         {
-          "performance": 99,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
         },
         {
-          "performance": 99,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
@@ -133,26 +133,26 @@
       "label": "Accessible 2D Mode (mobile)",
       "formFactor": "mobile",
       "scores": {
-        "performance": 79,
+        "performance": 100,
         "accessibility": 100,
         "best-practices": 96,
         "seo": 92
       },
       "runs": [
         {
-          "performance": 79,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
         },
         {
-          "performance": 78,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92
         },
         {
-          "performance": 79,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 96,
           "seo": 92

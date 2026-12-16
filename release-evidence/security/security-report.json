@@ -1,20 +1,20 @@
 {
-  "commitSha": "064ca93dbc28a4577fa9595bffb5a6b67d486943",
-  "sourceTreeHash": "f92e3283f4601ca7",
+  "commitSha": "b16033b871198cf6ac2c98524822d03f6e6c5305",
+  "sourceTreeHash": "499e1033631074a0",
   "worktreeDirty": false,
-  "generatedAt": "2026-08-08T04:09:15.013Z",
+  "generatedAt": "2026-12-15T06:54:05.487Z",
   "tool": "qsimcity-security-audit",
   "toolVersion": "pnpm 11.14.0; uv 0.9.10 (44f5a14f4 2025-11-17)",
   "command": "pnpm audit --json --audit-level low && uv run --with pip-audit pip-audit --format json && repository secret scan",
   "exitStatus": 0,
-  "inputHash": "f5250613778f5ad2",
+  "inputHash": "c3809463390705ea",
   "thresholds": {
     "jsHighOrCritical": 0,
     "pythonHighOrCritical": 0,
     "secretsFound": 0
   },
   "measurements": {
-    "jsAdvisories": 0,
+    "jsAdvisories": 4,
     "jsHighOrCritical": 0,
     "pythonPackagesAudited": 47,
     "pythonAdvisories": 0,
@@ -24,7 +24,36 @@
   },
   "passed": true,
   "detail": {
-    "javascriptAdvisories": [],
+    "javascriptAdvisories": [
+      {
+        "source": "javascript",
+        "id": "GHSA-g3hv-75wg-m249",
+        "package": "minimatch",
+        "severity": "moderate",
+        "title": "minimatch has potential denial of service via globparts amplification"
+      },
+      {
+        "source": "javascript",
+        "id": "GHSA-3g3m-2fjr-6pw4",
+        "package": "glob",
+        "severity": "moderate",
+        "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal"
+      },
+      {
+        "source": "javascript",
+        "id": "GHSA-c859-jr93-m5j4",
+        "package": "minimatch",
+        "severity": "moderate",
+        "title": "minimatch: minimatch.escape() output matches more or less than the literal input"
+      },
+      {
+        "source": "javascript",
+        "id": "GHSA-c6wh-w8c3-cv3g",
+        "package": "glob",
+        "severity": "moderate",
+        "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces"
+      }
+    ],
     "pythonAdvisories": [],
     "secretHits": []
   }

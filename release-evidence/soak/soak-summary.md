@@ -1,19 +1,19 @@
 # Soak Test Summary
 
-- Commit: `064ca93dbc28a4577fa9595bffb5a6b67d486943`
-- Generated: 2026-08-08T04:26:03.999Z
-- Duration: **600.9s** (minimum 600s)
-- Workload cycles: **105**
-- Heap samples: 210
-- Post-warm-up baseline minimum heap: 29.0 MiB
-- Trailing minimum heap: 37.2 MiB
-- Trailing-minimum growth ratio: **1.284** (limit 1.5)
+- Commit: `b16033b871198cf6ac2c98524822d03f6e6c5305`
+- Generated: 2026-12-15T07:11:08.636Z
+- Duration: **604.4s** (minimum 600s)
+- Workload cycles: **106**
+- Heap samples: 212
+- Post-warm-up baseline minimum heap: 28.5 MiB
+- Trailing minimum heap: 36.9 MiB
+- Trailing-minimum growth ratio: **1.293** (limit 1.5)
 - Uncaught errors: 0
 - Console errors: 0
 - Failed requests: 0
 - WebGL context loss / restore: 0 / 0
-- Final interaction latency: 16 ms (limit 3000 ms, measured in-page from a trusted click)
-- Same interaction observed through the driver's actionability protocol: 59 ms (harness protocol overhead on a continuously rendering page; not a user-visible number)
+- Final interaction latency: 21 ms (limit 3000 ms, measured in-page from a trusted click)
+- Same interaction observed through the driver's actionability protocol: 96 ms (harness protocol overhead on a continuously rendering page; not a user-visible number)
 - Crashed: false
 
 Result: **PASS**

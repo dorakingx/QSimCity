@@ -118,8 +118,10 @@ export function MissionPanel({ embedded = false }: MissionPanelProps = {}): Reac
     }
   }, [mission, stepIndex, liveComplete, progress.missions]);
 
-  // Assessment offers (spec 7.5): before mission 1 and after six mission
-  // completions, always dismissible, never blocking.
+  // Assessment offers (spec 7.5): before mission 1 and once six of the seven
+  // missions are complete, always dismissible, never blocking. The offer
+  // reports the real count rather than a fixed "six", which went stale when
+  // the seventh mission landed.
   const postOfferAvailable =
     openAssessment === null &&
     !postOfferDismissed &&
@@ -245,7 +247,10 @@ export function MissionPanel({ embedded = false }: MissionPanelProps = {}): Reac
 
       {postOfferAvailable && (
         <div className="assessment-offer" role="status">
-          <p>Six missions complete! Want to retake the picture quiz and see your growth?</p>
+          <p>
+            {completedCount} of {MISSIONS.length} missions complete! Want to retake the picture quiz
+            and see your growth?
+          </p>
           <div className="assessment-actions">
             <button type="button" className="primary" onClick={() => setOpenAssessment('post')}>
               Take the quiz

@@ -16,7 +16,7 @@ demo in person.
 | SHA-256 | See `release-evidence/demo/qsimcity-demo.sha256` |
 | Audio | None — the narration is on-screen captions |
 | Language | English |
-| Uploaded | **No.** No public video URL exists |
+| Published | Unlisted on YouTube, <https://youtu.be/I05IFasLJWY>, uploaded by the project owner. That upload is an earlier recording of this walkthrough, not byte-identical to the repository copy |
 
 The checksum, byte count and exact duration live in
 `release-evidence/demo/qsimcity-demo.sha256` and
@@ -95,11 +95,15 @@ this particular recording rather than a reproducible build output.
 14. **Honesty close** — no learning outcomes are claimed; the assessment
     instrument and study protocol are published and unrun.
 
-### Uploading it (a human step, deliberately not done)
+### Uploading it (a human step)
 
-This process holds no credentials for any video platform, so the file has
-**not** been uploaded and **no public URL is claimed anywhere** in this
-repository. To publish it:
+This process holds no credentials for any video platform and never uploads
+anything. The project owner published a recording of this walkthrough by
+hand, unlisted, at <https://youtu.be/I05IFasLJWY>. The canonical value is
+`tools/demo/published.ts`, which the README's generated demo block, the
+demo manifest and `pnpm goal:check` all read, and `pnpm docs:check` rejects
+any video link in the documentation that differs from it. The steps below are how that
+upload was done, kept for anyone re-publishing a newer recording:
 
 **YouTube (unlisted is usually right for a submission):**
 
@@ -116,9 +120,10 @@ repository. To publish it:
 6. Audience: **not made for kids** (it is educational, but the setting
    disables useful features and no personal data is involved either way).
 7. Visibility: **Unlisted**, unless the submission requires Public.
-8. After publishing, put the URL in `README.md` (the "Live URL and demo
-   status" section) and in `docs/WISER_SUBMISSION.md`, replacing the "not
-   uploaded" wording — and only then.
+8. After publishing, put the URL in `tools/demo/published.ts`, run
+   `pnpm demo:record` and `pnpm docs:sync`, and update the hand-written
+   mentions in `docs/WISER_SUBMISSION.md` ("Live URL and demo status" and
+   the checklist), `docs/AI_USAGE.md` and this document — and only then.
 
 **Alternatively, with the YouTube Data API:**
 

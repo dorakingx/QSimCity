@@ -12,6 +12,7 @@ import {
   worktreeDirty,
   EvidenceError,
 } from './evidence.js';
+import { PUBLISHED_DEMO } from './demo/published.js';
 
 /**
  * QSimCity completion checker (spec §23).
@@ -350,8 +351,8 @@ check('Demo recording matches the tree it depicts', () => {
     sha256?: string;
     captionCount?: number;
     recordedDurationMs?: number;
-    uploaded?: boolean;
-    publicUrl?: string | null;
+    uploadedByThisProcess?: boolean;
+    publishedCopy?: { url?: string; sameBytesAsRepositoryCopy?: boolean };
   };
   if (!manifest.sourceTreeHash) {
     throw new Error('demo manifest records no source tree; re-record with pnpm demo:record');
@@ -382,13 +383,26 @@ check('Demo recording matches the tree it depicts', () => {
   if (!sidecar.includes(actual)) {
     throw new Error('the demo checksum sidecar does not match the video on disk');
   }
-  // No public URL may be claimed while the video has not been uploaded.
-  if (manifest.uploaded !== false || manifest.publicUrl !== null) {
+  // This process never uploads, so the manifest may not say it did. The
+  // published copy is a fact the owner supplied, held in one constant that
+  // the README block reads too; the manifest must name that same URL, and
+  // must not claim the published bytes are this file, which is re-recorded
+  // whenever the tree moves.
+  if (manifest.uploadedByThisProcess !== false) {
     throw new Error('demo manifest claims an upload that this process did not perform');
+  }
+  if (manifest.publishedCopy?.url !== PUBLISHED_DEMO.url) {
+    throw new Error(
+      `demo manifest names published copy ${String(manifest.publishedCopy?.url)} but the ` +
+        `documentation links ${PUBLISHED_DEMO.url}; re-record with pnpm demo:record`,
+    );
+  }
+  if (manifest.publishedCopy?.sameBytesAsRepositoryCopy !== false) {
+    throw new Error('demo manifest claims the published copy is byte-identical to this recording');
   }
   const seconds = Math.round((manifest.recordedDurationMs ?? 0) / 1000);
   if (seconds < 300) throw new Error(`demo is ${seconds}s; the submission requires at least 5 min`);
-  return `${Math.floor(seconds / 60)}m ${seconds % 60}s, ${manifest.captionCount} captions, tree ${tree}, not uploaded`;
+  return `${Math.floor(seconds / 60)}m ${seconds % 60}s, ${manifest.captionCount} captions, tree ${tree}, published copy ${PUBLISHED_DEMO.url}`;
 });
 
 check('Documentation claims match the evidence', () =>

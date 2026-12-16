@@ -146,13 +146,13 @@ watch it happen again.
 | --- | --- | --- |
 | Rendering | three.js (WebGL2), merged per-material geometry, instanced agents | One coherent city at ~180 draw calls |
 | UI | React + Zustand | Small, testable, no framework lock-in |
-| Build | Vite / Rolldown, PWA service worker | 158 KiB gzip initial JS of a 320 KiB budget; installable and offline-capable |
+| Build | Vite / Rolldown, PWA service worker | Initial JS held under a 320 KiB gzip budget (measured figure under Results and evidence); installable and offline-capable |
 | Domain | Own TypeScript packages: gates, topologies, seeded RNG, OpenQASM parser | Deterministic and dependency-light |
 | Compiler | Own reference compiler: normalise → layout → route → translate → optimise → schedule | The pipeline is the subject, so it must be inspectable |
 | Simulation | Own statevector engine with noise channels, in a Web Worker | Keeps the main thread free for rendering |
 | Trace format | QSimCity Trace: versioned, hashed, migratable | The single source every surface renders from |
 | Cross-validation | Optional Python bridge to Qiskit and Qiskit Aer | Independent check that the science is right |
-| Testing | Vitest, Playwright (four functional projects plus two serial 3D projects), mutation testing | 952 unit and 105 end-to-end tests |
+| Testing | Vitest, Playwright (four functional projects plus two serial 3D projects), mutation testing | Test counts are generated under Results and evidence |
 
 ## Results and evidence
 
@@ -162,23 +162,27 @@ gate recomputes them and refuses prose as evidence.
 
 The figures themselves are written here by `pnpm docs:sync` and verified by
 `pnpm docs:check`, because the hand-copied ones drifted: this section
-claimed 71 pytest cases and a 158 KiB bundle after both had moved.
+claimed 71 pytest cases and a 158 KiB bundle after both had moved, and the
+Technologies table above repeated test counts and a bundle size that went
+stale the same way. That table now points here instead of quoting them.
 
 <!-- docs:sync start:evidence-list -->
 - Definition-of-Done gate: every check passing; the full transcript is `release-evidence/goal-check.txt`.
 - 963 unit and integration tests, 109 end-to-end tests.
-- 76 pytest cases agreeing with Qiskit 2.5.1 / Aer 0.17.2.
-- Coverage 96.11% lines, 85.40% branches; mutation score 0.9643.
+- The browser simulator agrees with committed Qiskit / Aer reference results: statevectors up to global phase, sampled counts within statistical tolerance (`packages/simulator/test/cross-validation.test.ts`).
+- 76 pytest cases for the Python Qiskit bridge against Qiskit 2.5.1 / Aer 0.17.2: Aer runs, transpile capture, and trace and hash parity with TypeScript.
+- Coverage 95.59% lines, 85.20% branches; mutation score 0.9643.
 - 12 independent processes produced 1 distinct `semanticHash` per sample.
 - Ten-minute soak: 0 console errors, 0 uncaught, 0 failed requests.
 - 60 3D/2D remount cycles leave 0 WebGL contexts behind.
-- 159.0 KiB gzip initial JS (350.2 KiB total).
+- 166.0 KiB gzip initial JS (364.0 KiB total).
 - Clean clone: 16 of 16 verification steps, 0 failed.
 <!-- docs:sync end:evidence-list -->
 
 | Claim | Where the evidence lives |
 | --- | --- |
-| Simulator agrees with Qiskit Aer | `release-evidence/python/` — pytest against Qiskit Aer, within sampling tolerance |
+| Simulator agrees with Qiskit Aer | `packages/simulator/test/cross-validation.test.ts` — statevectors up to global phase and sampled counts within statistical tolerance, against reference results the Python bridge generates into `examples/cross-validation/` |
+| The Python Qiskit bridge works | `release-evidence/python/` — pytest over Aer runs, transpile capture, and trace and hash parity with TypeScript; pyright and ruff clean |
 | Traces reproduce their scientific content exactly | `release-evidence/trace-reproducibility/` — 12 independent processes agree on `semanticHash` |
 | Compiled circuits preserve measured distributions | `packages/reference-compiler/test/compiled-execution.test.ts` |
 | Frame time, honestly characterised | `release-evidence/wiser-fps/` — p50/p95/p99, long and dropped frames, refresh-cap detection, vsync-disabled ceiling |
@@ -263,13 +267,16 @@ independent external validation.**
   (HTTP 200), serving `main`. The reviewed work was merged into `main` and
   deployed from it, and the Vercel production deployment is bound to that
   merge commit through the GitHub deployments API.
-- **Demo video:** recorded from the production build and public in this
-  repository at
+- **Demo video:** published, unlisted, on YouTube at
+  <https://youtu.be/I05IFasLJWY>, uploaded by the project owner. A
+  recording of the same walkthrough, made from the production build, is
+  also in this repository at
   [`release-evidence/demo/qsimcity-demo.mp4`](../release-evidence/demo/qsimcity-demo.mp4),
   with [an SRT sidecar](../release-evidence/demo/qsimcity-demo.srt) and a
-  checksum in the manifest beside it. It is **not** published on any video
-  platform, so no platform URL is claimed; see
-  [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for the upload steps if one is wanted.
+  checksum in the manifest beside it. The repository copy is re-recorded
+  whenever the source tree changes, so the gate can bind it to that tree;
+  the published copy is an earlier recording and is not byte-identical to
+  it.
 
 ## Submission checklist
 
@@ -287,7 +294,7 @@ independent external validation.**
 | 10 | Team contributions | Yes |
 | 11 | AI-use disclosure | Yes — `AI_USAGE.md` |
 | 12 | Live URL | Yes — <https://qsimcity.vercel.app>, serving `main`, deployment bound to the merge commit |
-| 13 | Demo video | Public in this repository as an MP4 with captions; not on a video platform |
+| 13 | Demo video | Yes — unlisted on YouTube, <https://youtu.be/I05IFasLJWY>; also in this repository as an MP4 with captions |
 | 14 | User guide | `USER_GUIDE.md` |
 | 15 | Educator guide with zero-setup 45-minute lesson plan | `EDUCATOR_GUIDE.md` |
 | 16 | Attributions and asset licences | `ATTRIBUTIONS.md` — no third-party assets |

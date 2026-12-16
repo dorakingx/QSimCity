@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { currentCommit, sourceTreeHash } from '../evidence.js';
 import { createProductionServer } from '../serve-production.js';
+import { PUBLISHED_DEMO } from './published.js';
 
 /**
  * Records the WISER demo video: a real, unscripted-by-hand walkthrough of
@@ -18,7 +19,8 @@ import { createProductionServer } from '../serve-production.js';
  * uncertainty. Nothing is faked and no footage is stitched from elsewhere.
  *
  * Output: release-evidence/demo/qsimcity-demo.mp4 plus a sidecar .srt and
- * a checksum file. Upload is deliberately NOT performed.
+ * a checksum file. This process never uploads anything: the published copy
+ * named in the manifest was uploaded by the project owner, by hand.
  */
 
 const ROOT = new URL('../..', import.meta.url).pathname;
@@ -630,9 +632,17 @@ async function main(): Promise<void> {
         recordedDurationMs: durationMs,
         captionCount: captions.length,
         probe: probe.trim().split('\n'),
-        uploaded: false,
-        publicUrl: null,
-        note: 'Recorded from the production build by pnpm demo:record. Not uploaded anywhere; no public URL exists.',
+        // This file is never uploaded by this process. The published copy
+        // is an earlier recording of the same walkthrough, uploaded by the
+        // owner; it is recorded here so the manifest and the README name
+        // the same video, and so nothing implies it is this file's bytes.
+        uploadedByThisProcess: false,
+        publishedCopy: PUBLISHED_DEMO,
+        note:
+          'Recorded from the production build by pnpm demo:record. The same scripted ' +
+          'walkthrough is published, unlisted, at publishedCopy.url; that upload is an ' +
+          'earlier recording made by the project owner and is not byte-identical to this ' +
+          'file, which is re-recorded whenever the source tree changes.',
       },
       null,
       2,
